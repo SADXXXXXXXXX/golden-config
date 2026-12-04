@@ -11,6 +11,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chr
 DEFAULT_CONFIG = {
     "revision": 1,
     "catalog_base_url": "https://laroza.now",
+    "live_api_base_url": "https://def90.ycnapi.com",
     "server_order": ["film77", "uqload", "vidoba", "streamwish", "mixdrop", "filemoon", "vidmoly", "doodstream"],
     "aliases": {
         "film77.xyz": "rty1.film77.xyz", "a.film77.xyz": "rty1.film77.xyz",
@@ -71,6 +72,7 @@ try:
 except Exception:
     pass
 config["catalog_base_url"] = cat_url
+config["live_api_base_url"] = config.get("live_api_base_url", "https://def90.ycnapi.com")
 
 dead = []
 for key, data in config.get("extractors", {}).items():
