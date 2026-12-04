@@ -10,6 +10,7 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chr
 
 DEFAULT_CONFIG = {
     "revision": 1,
+    "catalog_base_url": "https://laroza.now",
     "server_order": ["film77", "uqload", "vidoba", "streamwish", "mixdrop", "filemoon", "vidmoly", "doodstream"],
     "aliases": {
         "film77.xyz": "rty1.film77.xyz", "a.film77.xyz": "rty1.film77.xyz",
@@ -58,6 +59,18 @@ if os.path.exists(ENC_FILE):
         config = decrypt_data(f.read().strip())
 else:
     config = DEFAULT_CONFIG
+
+# تحديث دومين الكتالوج تلقائياً عند إعادة التوجيه
+cat_url = config.get("catalog_base_url", "https://laroza.now")
+try:
+    r_cat = requests.head(cat_url, headers=HEADERS, allow_redirects=True, timeout=5)
+    if r_cat.url:
+        p = urlparse(r_cat.url)
+        if p.scheme and p.netloc:
+            cat_url = f"{p.scheme}://{p.netloc}"
+except Exception:
+    pass
+config["catalog_base_url"] = cat_url
 
 dead = []
 for key, data in config.get("extractors", {}).items():
